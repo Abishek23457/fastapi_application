@@ -1,0 +1,5 @@
+for my prg custom clg prg    
+
+cd frontend
+>> npm install
+>> npm run dev

@@ -12,7 +12,7 @@ $env:POSTGRES_SERVER = "sqlite"
 uv run --no-dev python app/initial_data.py
 
 Write-Host "Starting Backend Server in background..."
-Start-Process -NoNewWindow uv "run --no-dev fastapi dev app/main.py --port 5174"
+Start-Process -NoNewWindow uv "run --no-dev fastapi dev app/main.py --port 8000"
 
 Set-Location ..
 

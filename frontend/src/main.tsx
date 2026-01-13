@@ -21,9 +21,36 @@ OpenAPI.TOKEN = async () => {
 const handleApiError = (error: Error) => {
   if (error instanceof ApiError && [401, 403].includes(error.status)) {
     localStorage.removeItem("access_token")
+    // Force a hard redirect to clear any cached state
     window.location.href = "/login"
   }
 }
+
+// Validate token on app initialization
+const validateToken = async () => {
+  const token = localStorage.getItem("access_token")
+  if (token) {
+    try {
+      // Try to fetch current user to validate token
+      const response = await fetch(`${OpenAPI.BASE}/api/v1/users/me`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+      if (!response.ok) {
+        // Token is invalid, clear it
+        localStorage.removeItem("access_token")
+      }
+    } catch (error) {
+      // Network error or invalid token, clear it
+      localStorage.removeItem("access_token")
+    }
+  }
+}
+
+// Run validation before creating query client
+await validateToken()
+
 const queryClient = new QueryClient({
   queryCache: new QueryCache({
     onError: handleApiError,
